@@ -122,38 +122,12 @@
     text-overflow: ellipsis;
 }
 
-.switch-interface {
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: var(--text-secondary);
-    text-decoration: none;
-    padding: 0.5rem 1.25rem;
-    border-radius: var(--radius-pill);
-    background: rgba(0, 0, 0, 0.03);
-    border: 1px solid var(--border);
-    transition: var(--transition-fast);
-}
-
-html[data-theme="dark"] .switch-interface {
-    background: rgba(255, 255, 255, 0.03);
-}
-
-.switch-interface:hover {
-    color: var(--primary-readable);
-    background: var(--primary-glow);
-    border-color: var(--primary);
-}
-
 @media (max-width: 768px) {
     .admin-header {
         inset-inline-start: 10px;
         inset-inline-end: 10px;
         border-radius: var(--radius-md);
         margin: 0;
-    }
-
-    .switch-text {
-        display: none;
     }
 }
 

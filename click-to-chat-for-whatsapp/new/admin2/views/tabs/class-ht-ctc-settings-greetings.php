@@ -78,13 +78,11 @@ if ( ! class_exists( 'HT_CTC_Settings_Greetings' ) ) {
 			$pricing_url = HT_CTC_Utils::pro_url( 'teaser', 'greetings' );
 
 			return array(
-				'field_type'     => 'card',
-				'title'          => 'Do more with Greetings — PRO',
-				'description'    => 'Capture leads and route chats right from the greeting dialog.',
-				'class_pr'       => 'ctc-pro-teaser-card',
-				'data_watch'     => '#connection_type',
-				'data_show_when' => 'single',
-				'fields'         => array(
+				'field_type'  => 'card',
+				'title'       => 'Do more with Greetings — PRO',
+				'description' => 'Capture leads and route chats right from the greeting dialog.',
+				'class_pr'    => 'ctc-pro-teaser-card',
+				'fields'      => array(
 					array(
 						'field_type'  => 'block_pro_feature',
 						'icon'        => 'dashicons dashicons-forms',
@@ -125,12 +123,10 @@ if ( ! class_exists( 'HT_CTC_Settings_Greetings' ) ) {
 		 */
 		private static function card_select_greetings_template() {
 			$values = array(
-				'field_type'     => 'card',
-				'title'          => __( 'Add Greetings Dialog', 'click-to-chat-for-whatsapp' ),
-				'description'    => 'Add interactive greetings to engage visitors before they start chatting',
-				'data_watch'     => '#connection_type',
-				'data_show_when' => 'single',
-				'fields'         => array(
+				'field_type'  => 'card',
+				'title'       => __( 'Add Greetings Dialog', 'click-to-chat-for-whatsapp' ),
+				'description' => 'Add interactive greetings to engage visitors before they start chatting',
+				'fields'      => array(
 					array(
 						'field_type'   => 'block_grid_select',
 						'id'           => 'greetings_template',

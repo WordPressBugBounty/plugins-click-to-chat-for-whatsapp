@@ -39,12 +39,12 @@ $cta_title_attr = '';
 if ( 'hover' === $s7_cta_type ) {
 	$s7_cta_css    .= " display: none; order: $s7_cta_order; ";
 	$s7_cta_class  .= ' ht-ctc-cta-hover ';
-	$cta_title_attr = "title = '$call_to_action'";
+	$cta_title_attr = 'title="' . $call_to_action . '"';
 } elseif ( 'show' === $s7_cta_type ) {
 	$s7_cta_css .= "order: $s7_cta_order; ";
 } elseif ( 'hide' === $s7_cta_type ) {
 	$s7_cta_css    .= ' display: none; ';
-	$cta_title_attr = "title = '$call_to_action'";
+	$cta_title_attr = 'title="' . $call_to_action . '"';
 }
 
 // svg values

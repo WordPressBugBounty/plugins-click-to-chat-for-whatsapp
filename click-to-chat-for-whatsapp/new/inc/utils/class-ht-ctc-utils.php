@@ -128,7 +128,7 @@ if ( ! class_exists( 'HT_CTC_Utils' ) ) {
 
 			if ( null === $ht_ctc_defaults ) {
 				if ( ! class_exists( 'HT_CTC_Defaults' ) ) {
-					self::load_class( 'new/admin/db/defaults/class-ht-ctc-defaults.php', 'HT_CTC_Defaults' );
+					self::load_class( 'new/inc/db/defaults/class-ht-ctc-defaults.php', 'HT_CTC_Defaults' );
 				}
 
 				if ( class_exists( 'HT_CTC_Defaults' ) ) {
@@ -194,7 +194,7 @@ if ( ! class_exists( 'HT_CTC_Utils' ) ) {
 		 *
 		 * Writes to debug.log only when debug mode is enabled. Enabled when EITHER:
 		 *   - HT_CTC_DEBUG_MODE is defined (plugin-specific opt-in, matches existing convention
-		 *     used across HT_CTC_Admin_Scripts, HT_CTC_Admin_Demo, HT_CTC_Scripts, etc.), OR
+		 *     used across HT_CTC_Scripts, etc.), OR
 		 *   - WP_DEBUG and WP_DEBUG_LOG are both true (standard WordPress debug).
 		 *
 		 * Safe to leave in production code — silent unless debug mode is on.

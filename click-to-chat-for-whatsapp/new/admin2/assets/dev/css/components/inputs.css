@@ -558,36 +558,6 @@ input:disabled+.slider {
     font-weight: 500;
 }
 
-/* Switch Interface */
-.switch-interface {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 16px;
-    color: var(--text-secondary);
-    font-size: 14px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    text-decoration: none;
-    font-weight: 500;
-    margin-inline-start: 4px;
-    border: none;
-}
-
-.switch-interface:hover {
-    background: rgba(0, 0, 0, 0.05);
-    color: var(--text);
-}
-
-.switch-interface .dashicons {
-    font-size: 16px;
-    opacity: 0.7;
-}
-
-[data-theme="dark"] .switch-interface:hover {
-    background: rgba(255, 255, 255, 0.05);
-}
-
 /* Adaptive Help Icons */
 .help-toggle {
     display: inline-flex;

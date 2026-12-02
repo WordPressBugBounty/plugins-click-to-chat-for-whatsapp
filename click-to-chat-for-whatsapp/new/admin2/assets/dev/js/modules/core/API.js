@@ -83,7 +83,12 @@ export default class API {
 			},
 		};
 
-		const finalOptions = { ...defaultOptions, ...options };
+		// Headers merge key by key: a caller's headers add to the nonce and JSON type, never replace them.
+		const finalOptions = {
+			...defaultOptions,
+			...options,
+			headers: { ...defaultOptions.headers, ...( options.headers || {} ) },
+		};
 		if ( options.body && typeof options.body === 'object' ) {
 			finalOptions.body = JSON.stringify( options.body );
 		}

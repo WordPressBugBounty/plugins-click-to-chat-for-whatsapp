@@ -1,11 +1,6 @@
 <?php
 /**
- * Meta box - change values at page level. (2026 admin UI)
- *
- * Admin2 copy of new/admin/admin_commons/class-ht-ctc-metabox.php.
- * Kept as a separate class so each admin UI's meta box logic can change
- * independently - update this file for the 2026 UI, the admin_commons file
- * for the 2019 UI.
+ * Meta box - change values at page level.
  *
  * @package Click_To_Chat
  * @subpackage Admin2

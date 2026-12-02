@@ -172,7 +172,7 @@ if ( ! class_exists( 'HT_CTC_Chat_Greetings' ) ) {
 
 			$g_close_button_styles = "position:absolute; top:0; $g_close_button_position:0; cursor:pointer; padding:5px; margin:4px; border-radius:50%; background-color: unset !important; z-index: 9999; line-height: 1;";
 
-			include_once HT_CTC_PLUGIN_DIR . 'new/admin/db/defaults/class-ht-ctc-defaults-greetings.php';
+			include_once HT_CTC_PLUGIN_DIR . 'new/inc/db/defaults/class-ht-ctc-defaults-greetings.php';
 
 			$greetings_fallback_values  = array();
 			$g1_fallback_values         = array();

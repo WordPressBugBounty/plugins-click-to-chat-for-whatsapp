@@ -42,6 +42,6 @@ if ( '' === $own_image ) {
 }
 
 
-$o .= '<div class="ccw_plugin pointer '.$inline_issue.' " style='.$css.'>';
+$o .= '<div class="ccw_plugin pointer '.$inline_issue.' " style=" '.esc_attr($css). ' ">';
 $o .= '<img class="own-img-sc inline ccw-analytics" id="style-99-sc" data-ccw="style-99-sc-own-image" style=" '.$img_css.' " src=" '.$own_image.' " onclick="'.$img_click_link.'" alt="WhatsApp chat">';
 $o .= '</div>';

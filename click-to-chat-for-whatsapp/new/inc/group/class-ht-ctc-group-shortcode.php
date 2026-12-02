@@ -114,11 +114,17 @@ if ( ! class_exists( 'HT_CTC_Group_Shortcode' ) ) {
 					return '';
 			}
 
-			$position = esc_attr( $a['position'] );
-			$top      = esc_attr( $a['top'] );
-			$right    = esc_attr( $a['right'] );
-			$bottom   = esc_attr( $a['bottom'] );
-			$left     = esc_attr( $a['left'] );
+			$position = '';
+			if ( isset( $a['position'] ) && '' !== $a['position'] && is_string( $a['position'] ) ) {
+				$allowed_positions = array( 'fixed', 'relative', 'absolute', 'static', 'sticky' );
+				$position_raw      = strtolower( trim( $a['position'] ) );
+				$position          = in_array( $position_raw, $allowed_positions, true ) ? $position_raw : '';
+			}
+
+			$top    = ( '' !== $a['top'] ) ? $this->ctc_sanitize_css_offset( $a['top'] ) : '';
+			$right  = ( '' !== $a['right'] ) ? $this->ctc_sanitize_css_offset( $a['right'] ) : '';
+			$bottom = ( '' !== $a['bottom'] ) ? $this->ctc_sanitize_css_offset( $a['bottom'] ) : '';
+			$left   = ( '' !== $a['left'] ) ? $this->ctc_sanitize_css_offset( $a['left'] ) : '';
 
 			$css = '';
 
@@ -158,7 +164,7 @@ if ( ! class_exists( 'HT_CTC_Group_Shortcode' ) ) {
 			// call to action
 			$call_to_action = esc_attr( $a['call_to_action'] );
 
-			$style = esc_attr( $a['style'] );
+			$style = sanitize_file_name( esc_attr( $a['style'] ) );
 
 			$type        = 'group-sc';
 			$class_names = "ht-ctc-sc ht-ctc-sc-group sc-style-$style";
@@ -176,7 +182,6 @@ if ( ! class_exists( 'HT_CTC_Group_Shortcode' ) ) {
 			$o = '';
 
 			// shortcode template file path
-			$style   = sanitize_file_name( $style );
 			$sc_path = plugin_dir_path( HT_CTC_PLUGIN_FILE ) . 'new/inc/styles-shortcode/sc-style-' . $style . '.php';
 
 			if ( is_file( $sc_path ) ) {
@@ -192,6 +197,23 @@ if ( ! class_exists( 'HT_CTC_Group_Shortcode' ) ) {
 			}
 
 			return $o;
+		}
+
+		/**
+		 * Sanitize a CSS offset attribute value (`top`, `right`, `bottom`, `left`).
+		 *
+		 * @param mixed $val Raw shortcode attribute value.
+		 * @return string Sanitized CSS value or empty string.
+		 */
+		private function ctc_sanitize_css_offset( $val ) {
+			if ( ! is_scalar( $val ) || is_bool( $val ) || '' === $val ) {
+				return '';
+			}
+			$val = trim( rtrim( trim( (string) $val ), ';' ) );
+			if ( '' === $val || ! preg_match( '/^[a-zA-Z0-9.%+\-\s(),!]+$/', $val ) ) {
+				return '';
+			}
+			return esc_attr( $val );
 		}
 	}
 

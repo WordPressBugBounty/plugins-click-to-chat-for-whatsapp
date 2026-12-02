@@ -9,17 +9,11 @@
  *  - HT_CTC_Admin_Upgrade_Notice — PRO upsell banner + dismiss AJAX + styles/JS
  *  - HT_CTC_Admin_Cache_Cleaner — cache plugin integrations
  *
- * Adapted from new/admin/admin_commons/class-ht-ctc-admin-hooks.php.
- * Only features relevant to Admin2 are included here:
+ * Features:
  *  - Admin notices (number / group / share blank + PRO upsell banner).
  *  - AJAX dismiss-notice handler.
  *  - DB defaults initialization when a CTC admin page loads.
  *  - Cache clearing after settings are saved.
- *
- * Intentionally excluded (old admin only):
- *  - Sub-page load hooks for legacy page slugs (greetings, customize, etc.).
- *  - Script / style dequeue logic (Admin2 manages its own assets).
- *  - ht_ctc_ah_admin_scripts_start* actions.
  *
  * The class is instantiated directly via `new HT_CTC_Admin_Core_Hooks()`
  * during core bootstrapping inside `HT_CTC::init()`.

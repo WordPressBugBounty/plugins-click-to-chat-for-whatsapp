@@ -67,13 +67,6 @@ if ( ! class_exists( 'HT_CTC_Admin_Header' ) ) {
 
 
 				<div class="header-right">
-					<!-- Switch to legacy admin — todo: move to settings dropdown or remove once admin2 is stable -->
-					<a href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin.php?page=click-to-chat&admin_ui=2019' ), 'ht_ctc_switch_ui', '_htnonce' ) ); ?>"
-						class="switch-interface" data-tip="Switch to previous Admin UI" data-tip-pos="bottom">
-						<?php HT_CTC_Icons::render( 'arrow-left-right', 'ctc-icon' ); ?>
-						<span class="switch-text">Previous UI</span>
-					</a>
-
 					<?php
 					/*
 					 * Three mutually exclusive states: default, saving, and a short
@@ -104,8 +97,7 @@ if ( ! class_exists( 'HT_CTC_Admin_Header' ) ) {
 						</span>
 					</button>
 					<!-- Settings Dropdown Button -->
-					<!-- todo: name attr.. save .. in db.... -->
-					<!-- check.. if better way..  -->
+					<!-- Settings fields saved under ht_ctc_admin_settings option group (theme, auto_save) -->
 					<div class="settings-dropdown-wrapper">
 						<button type="button" id="settings-toggle" class="settings-toggle" aria-label="<?php esc_attr_e( 'Settings', 'click-to-chat-for-whatsapp' ); ?>"
 							aria-haspopup="true" aria-expanded="false" aria-controls="settings-dropdown"

@@ -4,7 +4,7 @@ Tested up to: 7.1
 Requires PHP: 5.6
 Contributors: HoliThemes
 Donate link: https://holithemes.com/plugins/click-to-chat/pricing/
-Stable tag: 4.47
+Stable tag: 4.48
 Tags: whatsapp, whatsapp business, click to chat, whatsapp chat, WooCommerce WhatsApp
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -564,6 +564,10 @@ Thank you for your support!
 
 == Changelog ==
 
+= 4.48 =
+* New: Sites still on the previous interface (from before version 2.0) move to the new interface automatically. Style, position, display rules, Google Analytics and `[chat]` shortcodes carry over.
+* New: Tada animation.
+
 = 4.47 =
 * Enhancement: Adding Widget at WooCommerce single product pages, shop page.
 
@@ -628,6 +632,9 @@ Thank you for your support!
 [Changelog](https://holithemes.com/plugins/click-to-chat/changelog/)
 
 == Upgrade Notice ==
+
+= 4.48 =
+Sites still on the previous interface move to the new interface automatically, keeping their settings.
 
 = 4.47 =
 WooCommerce button fixes; Woo scripts load only where needed.

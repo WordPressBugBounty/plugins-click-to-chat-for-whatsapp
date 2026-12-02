@@ -79,8 +79,13 @@ if ( ! class_exists( 'HT_CTC_Animations' ) ) {
 			$callback = $this->resolve_callback( $animation );
 			if ( $callback ) {
 				ob_start();
-				$this->$callback( $selector );
-				$css .= ob_get_clean();
+				try {
+					$this->$callback( $selector );
+				} finally {
+					// Close our buffer even if the callback throws, so the caller's output stays intact.
+					$keyframes = ob_get_clean();
+				}
+				$css .= $keyframes;
 			}
 
 			return $this->minify_css( $css );
@@ -195,6 +200,20 @@ if ( ! class_exists( 'HT_CTC_Animations' ) ) {
 		public function flip( $selector ) {
 			?>
 		@keyframes flip{from{transform:perspective(400px) scale3d(1,1,1) translate3d(0,0,0) rotate3d(0,1,0,-360deg);animation-timing-function:ease-out}40%{transform:perspective(400px) scale3d(1,1,1) translate3d(0,0,150px) rotate3d(0,1,0,-190deg);animation-timing-function:ease-out}50%{transform:perspective(400px) scale3d(1,1,1) translate3d(0,0,150px) rotate3d(0,1,0,-170deg);animation-timing-function:ease-in}80%{transform:perspective(400px) scale3d(.95,.95,.95) translate3d(0,0,0) rotate3d(0,1,0,0deg);animation-timing-function:ease-in}to{transform:perspective(400px) scale3d(1,1,1) translate3d(0,0,0) rotate3d(0,1,0,0deg);animation-timing-function:ease-in}}.<?php echo esc_attr( $selector ); ?>{backface-visibility:visible;animation-name:flip}
+			<?php
+		}
+
+		/**
+		 * Output CSS for the tada animation.
+		 *
+		 * @since 4.48 (the legacy interface had it).
+		 *
+		 * @param string $selector Target selector class.
+		 * @return void
+		 */
+		public function tada( $selector ) {
+			?>
+		@keyframes tada{from{transform:scale3d(1,1,1)}10%,20%{transform:scale3d(.9,.9,.9) rotate3d(0,0,1,-3deg)}30%,50%,70%,90%{transform:scale3d(1.1,1.1,1.1) rotate3d(0,0,1,3deg)}40%,60%,80%{transform:scale3d(1.1,1.1,1.1) rotate3d(0,0,1,-3deg)}to{transform:scale3d(1,1,1)}}.<?php echo esc_attr( $selector ); ?>{animation-name:tada}
 			<?php
 		}
 

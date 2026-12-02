@@ -537,7 +537,6 @@ if ( ! class_exists( 'HT_CTC_Deactivation_Feedback' ) ) {
 				'PHP_Version'    => PHP_VERSION,
 				'Locale'         => get_locale(),
 				'Multisite'      => is_multisite() ? 'yes' : 'no',
-				'Admin_UI'       => defined( 'HT_CTC_ADMIN_UI' ) ? HT_CTC_ADMIN_UI : '',
 				'PRO_Version'    => defined( 'HT_CTC_PRO_VERSION' ) ? HT_CTC_PRO_VERSION : '',
 				'First_Version'  => is_array( $plugin_details ) && isset( $plugin_details['first_version'] ) ? sanitize_text_field( $plugin_details['first_version'] ) : '',
 				'Days_Installed' => $this->days_installed( $plugin_details ),

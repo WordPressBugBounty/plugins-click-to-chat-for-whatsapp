@@ -230,12 +230,29 @@ class CCW_Shortcode {
         }
 
 
-        $position   = esc_attr($a["position"]);
-        $top        = esc_attr($a["top"]);
-        $right      = esc_attr($a["right"]);
-        $bottom     = esc_attr($a["bottom"]);
-        $left       = esc_attr($a["left"]);
-        $home       = esc_attr($a["home"]);
+        $position = '';
+        if ( isset( $a['position'] ) && '' !== $a['position'] && is_string( $a['position'] ) ) {
+            $allowed_positions = array( 'fixed', 'relative', 'absolute', 'static', 'sticky' );
+            $position_raw      = strtolower( trim( $a['position'] ) );
+            $position          = in_array( $position_raw, $allowed_positions, true ) ? $position_raw : '';
+        }
+
+        $ccw_sanitize_css_offset = static function ( $val ) {
+            if ( ! is_scalar( $val ) || is_bool( $val ) || '' === $val ) {
+                return '';
+            }
+            $val = trim( rtrim( trim( (string) $val ), ';' ) );
+            if ( '' === $val || ! preg_match( '/^[a-zA-Z0-9.%+\-\s(),!]+$/', $val ) ) {
+                return '';
+            }
+            return esc_attr( $val );
+        };
+
+        $top    = ( '' !== $a['top'] ) ? $ccw_sanitize_css_offset( $a['top'] ) : '';
+        $right  = ( '' !== $a['right'] ) ? $ccw_sanitize_css_offset( $a['right'] ) : '';
+        $bottom = ( '' !== $a['bottom'] ) ? $ccw_sanitize_css_offset( $a['bottom'] ) : '';
+        $left   = ( '' !== $a['left'] ) ? $ccw_sanitize_css_offset( $a['left'] ) : '';
+        $home   = esc_attr( $a['home'] );
         
         
         

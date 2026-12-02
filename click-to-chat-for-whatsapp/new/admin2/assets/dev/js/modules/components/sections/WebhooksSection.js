@@ -90,13 +90,20 @@ export const createWebhooksParametersSection = ( field, context = document, conf
 /**
  * Adds a new Webhook value row.
  * Receives { container } from RepeaterManager — appends directly to Items_Container.
- * Index derived from live row count — no hidden order input needed (matches old admin pattern).
- * Falls back to global document.querySelector for backward compatibility.
+ * Index = highest index in use + 1, not the row count: after a row is removed the count
+ * would repeat a remaining row's id (and point its label at the wrong input).
  */
 export const addWebhookParam = ( { container } = {} ) => {
 	const target = container;
 	if ( ! target ) { return; }
-	const index = target.querySelectorAll( '.ctc-item' ).length;
+	let index = 0;
+	const inputs = target.querySelectorAll( 'input[id^="hook_v_param_"]' );
+	inputs.forEach( input => {
+		const used = parseInt( input.id.slice( 'hook_v_param_'.length ), 10 );
+		if ( ! Number.isNaN( used ) && used >= index ) {
+			index = used + 1;
+		}
+	} );
 	const row = createWebhookParamRow( '', index, 'ht_ctc_othersettings' );
 	target.appendChild( row );
 };

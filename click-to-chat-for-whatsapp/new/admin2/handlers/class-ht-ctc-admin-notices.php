@@ -72,15 +72,14 @@ if ( ! class_exists( 'HT_CTC_Admin_Notices' ) ) {
 				}
 			}
 
-			// Notice: PRO compatibility notice.
-			// Note: This check is added in both class-ht-ctc-admin-hooks.php (for 2019 UI) and class-ht-ctc-admin-notices.php (for 2026 UI).
+			// Notice: PRO update. wp.css hides this on the settings page, which has its own banner.
 			if ( defined( 'HT_CTC_PRO_VERSION' ) && version_compare( HT_CTC_PRO_VERSION, '2.21', '<' ) ) {
 				add_action( 'admin_notices', array( $this, 'show_pro_compatibility_notice' ) );
 			}
 		}
 
 		/**
-		 * Display admin notice if active PRO version is outdated.
+		 * Admin notice when the active PRO is older than 2.21.
 		 *
 		 * @return void
 		 */
@@ -92,11 +91,15 @@ if ( ! class_exists( 'HT_CTC_Admin_Notices' ) ) {
 		<div class="notice notice-warning is-dismissible ht-ctc-notice">
 			<p>
 				<strong><?php esc_html_e( 'Click to Chat', 'click-to-chat-for-whatsapp' ); ?>:</strong>
-				Please update Click to Chat PRO to v2.21 or higher.
-				Your chat widget and current settings will keep working as they are &mdash; this update brings PRO in line with the new admin interface, and it will be needed for settings changes in upcoming versions.
-				<a href="<?php echo esc_url( admin_url( 'plugins.php' ) ); ?>">Update Click to Chat PRO</a>
-				&nbsp;&middot;&nbsp;
-				If the update is not showing, <a href="<?php echo esc_url( HT_CTC_Utils::doc_url( 'https://holithemes.com/shop/download-click-to-chat-pro-compatible-version/' ) ); ?>" target="_blank" rel="noopener">download the compatible version</a>.
+				Update Click to Chat PRO to 2.21 or newer to view all PRO admin settings. You have <?php echo esc_html( HT_CTC_PRO_VERSION ); ?>.
+				Your site isn't affected: the chat widget and PRO features keep working with your saved settings.
+				<?php if ( current_user_can( 'update_plugins' ) ) { ?>
+					<a href="<?php echo esc_url( self_admin_url( 'plugins.php' ) ); ?>">Update Click to Chat PRO</a>
+					&nbsp;&middot;&nbsp;
+					<a href="<?php echo esc_url( HT_CTC_Utils::doc_url( 'https://holithemes.com/shop/download-click-to-chat-pro-compatible-version/' ) ); ?>" target="_blank" rel="noopener">Can't update? Download PRO 2.21</a>
+				<?php } else { ?>
+					Ask whoever manages plugin updates on this site to update Click to Chat PRO.
+				<?php } ?>
 			</p>
 		</div>
 			<?php

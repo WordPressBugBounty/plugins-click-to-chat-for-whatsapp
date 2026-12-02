@@ -68,6 +68,7 @@ if ( ! class_exists( 'HT_CTC_Settings_Advanced' ) ) {
 							'pulse'        => 'Pulse',
 							'heartBeat'    => 'HeartBeat',
 							'flip'         => 'Flip',
+							'tada'         => 'Tada',
 						),
 					),
 					// demo chip: replays in the live preview. handler: Actions.js previewAnimation.
@@ -316,12 +317,10 @@ if ( ! class_exists( 'HT_CTC_Settings_Advanced' ) ) {
 		 */
 		private static function card_group_share_features() {
 			$values = array(
-				'field_type'     => 'card',
-				'title'          => __( 'Group, Share features', 'click-to-chat-for-whatsapp' ),
-				'description'    => 'Enable additional WhatsApp features',
-				'data_watch'     => '#connection_type',
-				'data_show_when' => 'single',
-				'fields'         => array(
+				'field_type'  => 'card',
+				'title'       => __( 'Group, Share features', 'click-to-chat-for-whatsapp' ),
+				'description' => 'Enable additional WhatsApp features',
+				'fields'      => array(
 					array(
 						'field_type'   => 'field_checkbox',
 						'id'           => 'enable_group',

@@ -174,18 +174,16 @@ if ( ! class_exists( 'HT_CTC' ) ) {
 			$this->values      = new HT_CTC_Values();
 			$this->device_type = new HT_CTC_IsMobile();
 
-			if ( defined( 'HT_CTC_ADMIN_UI' ) && '2026' === HT_CTC_ADMIN_UI ) {
-				// Initialize Core Hooks once for both Admin and API
-				HT_CTC_Utils::load_file( 'new/admin2/handlers/class-ht-ctc-admin-core-hooks.php' );
-				if ( class_exists( 'HT_CTC_Admin_Core_Hooks' ) ) {
-					new HT_CTC_Admin_Core_Hooks();
-				}
+			// Initialize Core Hooks once for both Admin and API
+			HT_CTC_Utils::load_file( 'new/admin2/handlers/class-ht-ctc-admin-core-hooks.php' );
+			if ( class_exists( 'HT_CTC_Admin_Core_Hooks' ) ) {
+				new HT_CTC_Admin_Core_Hooks();
+			}
 
-				// REST API - init - handles both public and admin endpoints
-				HT_CTC_Utils::load_file( 'new/inc/api/class-ht-ctc-rest-api.php' );
-				if ( class_exists( 'HT_CTC_Rest_API' ) ) {
-					new HT_CTC_Rest_API();
-				}
+			// REST API - init - handles both public and admin endpoints
+			HT_CTC_Utils::load_file( 'new/inc/api/class-ht-ctc-rest-api.php' );
+			if ( class_exists( 'HT_CTC_Rest_API' ) ) {
+				new HT_CTC_Rest_API();
 			}
 
 			// hooks
@@ -194,7 +192,7 @@ if ( ! class_exists( 'HT_CTC' ) ) {
 			HT_CTC_Utils::load_file( 'new/tools/woo/ht-ctc-woo.php' );
 			// Phone field (intl-tel-input) locator. Defines nothing but constants and
 			// static methods — no hooks, no assets — so it is safe to load always.
-			// PRO reads it on the front end; both admin UIs read it in wp-admin.
+			// PRO reads it on the front end; the admin reads it in wp-admin.
 			HT_CTC_Utils::load_file( 'new/tools/phone-field/class-ht-ctc-phone-field.php' );
 
 			// Is admin? Include file to admin area : include files to non-admin area.
@@ -214,17 +212,12 @@ if ( ! class_exists( 'HT_CTC' ) ) {
 
 
 		/**
-		 * Load admin interface based on compatibility and settings.
+		 * Load the admin interface.
 		 */
 		private function load_admin() {
-
-			if ( defined( 'HT_CTC_ADMIN_UI' ) && '2026' === HT_CTC_ADMIN_UI ) {
-				HT_CTC_Utils::load_file( 'new/admin2/class-ht-ctc-admin.php' );
-				if ( class_exists( 'HT_CTC_Admin' ) ) {
-					HT_CTC_Admin::instance();
-				}
-			} else {
-				HT_CTC_Utils::load_file( 'new/admin/admin.php' );
+			HT_CTC_Utils::load_file( 'new/admin2/class-ht-ctc-admin.php' );
+			if ( class_exists( 'HT_CTC_Admin' ) ) {
+				HT_CTC_Admin::instance();
 			}
 		}
 	}

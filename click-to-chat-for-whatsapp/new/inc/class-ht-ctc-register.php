@@ -39,7 +39,7 @@ if ( ! class_exists( 'HT_CTC_Register' ) ) {
 			$is_fresh       = ! isset( $plugin_details['version'] );
 
 			// add default values to options db
-			include_once HT_CTC_PLUGIN_DIR . '/new/admin/db/class-ht-ctc-db.php';
+			include_once HT_CTC_PLUGIN_DIR . '/new/inc/db/class-ht-ctc-db.php';
 
 			// First-run redirect: a fresh install lands on the Click to Chat settings page once, so the
 			// admin can add their WhatsApp number right away. Only the flag is set here -
@@ -72,7 +72,7 @@ if ( ! class_exists( 'HT_CTC_Register' ) ) {
 		public static function version_changed() {
 
 			// add default values to options db
-			include_once HT_CTC_PLUGIN_DIR . '/new/admin/db/class-ht-ctc-db.php';
+			include_once HT_CTC_PLUGIN_DIR . '/new/inc/db/class-ht-ctc-db.php';
 		}
 
 		/**
@@ -110,6 +110,7 @@ if ( ! class_exists( 'HT_CTC_Register' ) ) {
 				delete_option( 'ccw_options_cs' );
 				delete_option( 'ht_ccw_ga' );
 				delete_option( 'ht_ccw_fb' );
+				delete_option( 'ccw_plugin_details' );
 				delete_option( 'ht_ctc_admin_pages' );
 				delete_option( 'ht_ctc_cs_options' );
 				delete_option( 'ht_ctc_code_blocks' );

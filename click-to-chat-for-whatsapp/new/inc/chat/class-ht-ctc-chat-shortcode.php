@@ -27,6 +27,116 @@ if ( ! class_exists( 'HT_CTC_Chat_Shortcode' ) ) {
 		 */
 		public function shortcodes_init() {
 			add_shortcode( 'ht-ctc-chat', array( $this, 'shortcode' ) );
+
+			$this->legacy_shortcodes_init();
+		}
+
+		/**
+		 * Sites moved over from the previous (legacy) interface: register its
+		 * shortcode name ([chat] by default, ccw_options['shortcode']), unless
+		 * something else owns it.
+		 *
+		 * @since 4.48
+		 * @return void
+		 */
+		private function legacy_shortcodes_init() {
+
+			// Only sites the DB update moved over (HT_CTC_Legacy_Migration::legacy_interface_update()).
+			$switch = get_option( 'ht_ctc_switch' );
+
+			if ( ! isset( $switch['auto_migrated'] ) ) {
+				return;
+			}
+
+			$ccw = get_option( 'ccw_options' );
+
+			$name = isset( $ccw['shortcode'] ) ? preg_replace( '/[^A-Za-z0-9_\-]/', '', (string) $ccw['shortcode'] ) : '';
+			if ( '' === $name ) {
+				$name = 'chat';
+			}
+
+			if ( 0 === strpos( $name, 'ht-ctc-' ) || shortcode_exists( $name ) ) {
+				return;
+			}
+
+			add_shortcode( $name, array( $this, 'legacy_shortcode' ) );
+		}
+
+		/**
+		 * Render a legacy shortcode as [ht-ctc-chat].
+		 *
+		 * Not carried over: the per-shortcode colour attributes (s1_*, s6_color, ...)
+		 * and inline_issue; type="group_chat" / group_id are ignored and render a
+		 * chat button.
+		 *
+		 * @since 4.48
+		 * @param array|string $atts    Legacy shortcode attributes.
+		 * @param string|null  $content Enclosed content (unused).
+		 * @return string
+		 */
+		public function legacy_shortcode( $atts = array(), $content = null ) {
+
+			$ccw  = get_option( 'ccw_options', array() );
+			$atts = is_array( $atts ) ? $atts : array();
+
+			// Legacy "Enable shortcodes" off: the shortcode printed nothing.
+			if ( isset( $ccw['enable_sc'] ) && '1' === (string) $ccw['enable_sc'] ) {
+				return '';
+			}
+
+			$new = array();
+
+			foreach ( array( 'position', 'top', 'right', 'bottom', 'left', 'home' ) as $key ) {
+				if ( isset( $atts[ $key ] ) ) {
+					$new[ $key ] = $atts[ $key ];
+				}
+			}
+
+			// Legacy hid on "true"; the new shortcode hides on "yes".
+			foreach ( array( 'hide_mobile', 'hide_desktop' ) as $key ) {
+				if ( isset( $atts[ $key ] ) && 'true' === $atts[ $key ] ) {
+					$new[ $key ] = 'yes';
+				}
+			}
+
+			// Legacy style → new style.
+			// phpcs:disable Universal.Arrays.MixedArrayKeyTypes -- legacy ids 4.1 / 8.1 stay string keys, the rest become ints.
+			$styles = array(
+				'1'   => '1',
+				'2'   => '6',
+				'3'   => '3',
+				'4'   => '4',
+				'4.1' => '4',
+				'5'   => '7',
+				'6'   => '7',
+				'7'   => '7',
+				'8'   => '8',
+				'8.1' => '8',
+				'9'   => '2',
+				'99'  => '99',
+			);
+			// phpcs:enable Universal.Arrays.MixedArrayKeyTypes -- end of the legacy style map.
+
+			// No style: legacy used the site's (desktop) style on every device.
+			// An unknown style falls to the new shortcode's style for the device.
+			$style = isset( $atts['style'] ) ? $atts['style'] : ( isset( $ccw['style'] ) ? $ccw['style'] : '' );
+			$style = trim( (string) $style );
+			if ( isset( $styles[ $style ] ) ) {
+				$new['style'] = $styles[ $style ];
+			}
+
+			// No num: the new shortcode uses the number from the settings.
+			if ( isset( $atts['num'] ) ) {
+				$new['number'] = $atts['num'];
+			}
+			if ( isset( $atts['val'] ) ) {
+				$new['call_to_action'] = $atts['val'];
+			}
+			if ( isset( $atts['text'] ) ) {
+				$new['pre_filled'] = $atts['text'];
+			}
+
+			return $this->shortcode( $new, $content, 'ht-ctc-chat' );
 		}
 
 		/**
@@ -130,12 +240,8 @@ if ( ! class_exists( 'HT_CTC_Chat_Shortcode' ) ) {
 			);
 			// use like -  '.esc_attr($a["title"]).'
 
-			// number
-			$number = esc_attr( $a['number'] );
-
-			// if random number feature, this have to modify (ltrim, preg_replace)
-			// $number = preg_replace('/[^0-9,\s]/', '', $number );
-			$number = preg_replace( '/\D/', '', $number );
+			// number: digits only; multiple numbers are not supported here.
+			$number = preg_replace( '/\D/', '', $a['number'] );
 			$number = ltrim( $number, '0' );
 
 			// pre-filled text
@@ -153,16 +259,22 @@ if ( ! class_exists( 'HT_CTC_Chat_Shortcode' ) ) {
 
 					$product = wc_get_product();
 
-					$name = $product->get_name();
-					// $title = $product->get_title();
-					$price         = $product->get_price();
-					$regular_price = $product->get_regular_price();
-					$sku           = $product->get_sku();
+					if ( $product ) {
+						$name = $product->get_name();
+						// $title = $product->get_title();
+						$price         = $product->get_price();
+						$regular_price = $product->get_regular_price();
+						$sku           = $product->get_sku();
 
-					// variables now works in default pre_filled also
-					$pre_filled = str_replace( array( '{product}', '{price}', '{regular_price}', '{sku}' ), array( $name, $price, $regular_price, $sku ), $pre_filled );
-					// call to action
-					$call_to_action = str_replace( array( '{product}', '{price}', '{regular_price}', '{sku}' ), array( $name, $price, $regular_price, $sku ), $call_to_action );
+						// variables now works in default pre_filled also
+						$pre_filled = str_replace( array( '{product}', '{price}', '{regular_price}', '{sku}' ), array( $name, $price, $regular_price, $sku ), $pre_filled );
+						// call to action: escape product values since templates output $call_to_action directly.
+						$call_to_action = str_replace(
+							array( '{product}', '{price}', '{regular_price}', '{sku}' ),
+							array( esc_attr( $name ), esc_attr( $price ), esc_attr( $regular_price ), esc_attr( $sku ) ),
+							$call_to_action
+						);
+					}
 				}
 			}
 
@@ -186,11 +298,17 @@ if ( ! class_exists( 'HT_CTC_Chat_Shortcode' ) ) {
 					return '';
 			}
 
-			$position = esc_attr( $a['position'] );
-			$top      = esc_attr( $a['top'] );
-			$right    = esc_attr( $a['right'] );
-			$bottom   = esc_attr( $a['bottom'] );
-			$left     = esc_attr( $a['left'] );
+			$position = '';
+			if ( isset( $a['position'] ) && '' !== $a['position'] && is_string( $a['position'] ) ) {
+				$allowed_positions = array( 'fixed', 'relative', 'absolute', 'static', 'sticky' );
+				$position_raw      = strtolower( trim( $a['position'] ) );
+				$position          = in_array( $position_raw, $allowed_positions, true ) ? $position_raw : '';
+			}
+
+			$top    = ( '' !== $a['top'] ) ? $this->ctc_sanitize_css_offset( $a['top'] ) : '';
+			$right  = ( '' !== $a['right'] ) ? $this->ctc_sanitize_css_offset( $a['right'] ) : '';
+			$bottom = ( '' !== $a['bottom'] ) ? $this->ctc_sanitize_css_offset( $a['bottom'] ) : '';
+			$left   = ( '' !== $a['left'] ) ? $this->ctc_sanitize_css_offset( $a['left'] ) : '';
 
 			$css = '';
 
@@ -240,7 +358,7 @@ if ( ! class_exists( 'HT_CTC_Chat_Shortcode' ) ) {
 			$data_number = '';
 			// if number not null, then add data-number attribute
 			if ( '' !== $number ) {
-				$data_number .= ' data-number="' . $number . '"';
+				$data_number .= ' data-number="' . esc_attr( $number ) . '"';
 			}
 
 			$o = '';
@@ -255,6 +373,23 @@ if ( ! class_exists( 'HT_CTC_Chat_Shortcode' ) ) {
 			}
 
 			return $o;
+		}
+
+		/**
+		 * Sanitize a CSS offset attribute value (`top`, `right`, `bottom`, `left`).
+		 *
+		 * @param mixed $val Raw shortcode attribute value.
+		 * @return string Sanitized CSS value or empty string.
+		 */
+		private function ctc_sanitize_css_offset( $val ) {
+			if ( ! is_scalar( $val ) || is_bool( $val ) || '' === $val ) {
+				return '';
+			}
+			$val = trim( rtrim( trim( (string) $val ), ';' ) );
+			if ( '' === $val || ! preg_match( '/^[a-zA-Z0-9.%+\-\s(),!]+$/', $val ) ) {
+				return '';
+			}
+			return esc_attr( $val );
 		}
 	}
 

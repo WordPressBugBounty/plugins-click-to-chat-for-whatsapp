@@ -42,6 +42,7 @@ if ( ! class_exists( 'HT_CTC_Admin_Panels' ) ) {
 
 				<?php
 				settings_errors();
+				self::pro_update_banner();
 				?>
 
 				<script>
@@ -87,6 +88,54 @@ if ( ! class_exists( 'HT_CTC_Admin_Panels' ) ) {
 				</section>
 				<?php } ?>
 			</main>
+			<?php
+		}
+
+		/**
+		 * Banner for sites running a PRO older than 2.21.
+		 *
+		 * PRO older than 2.20 adds nothing to these settings, so its fields are missing here.
+		 * The front end is not affected: PRO keeps working from the values already saved.
+		 *
+		 * @return void
+		 */
+		private static function pro_update_banner() {
+			if ( ! defined( 'HT_CTC_PRO_VERSION' ) || version_compare( HT_CTC_PRO_VERSION, '2.21', '>=' ) ) {
+				return;
+			}
+
+			$can_update_plugins = current_user_can( 'update_plugins' );
+			?>
+			<div class="info-box warning ctc-admin-pro-update" role="status" style="max-width: 860px; transform: none;">
+				<div class="info-box-inner">
+					<div class="info-box-icon" aria-hidden="true">
+						<span class="dashicons dashicons-warning"></span>
+					</div>
+					<div class="info-box-content">
+						<div class="info-box-title">Update Click to Chat PRO to manage all PRO admin settings</div>
+						<div class="info-box-text">
+							<p>
+								Some PRO settings may not show on this page until Click to Chat PRO is 2.21 or newer. You have <?php echo esc_html( HT_CTC_PRO_VERSION ); ?>.
+								Your site isn't affected: the chat widget and PRO features keep working with your saved settings.
+							</p>
+							<?php if ( $can_update_plugins ) { ?>
+								<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.625rem 1rem; margin-top: 0.75rem;">
+									<a class="button button-primary" href="<?php echo esc_url( self_admin_url( 'plugins.php' ) ); ?>">Update Click to Chat PRO</a>
+									<span style="font-size: 0.8125rem; color: var(--text-secondary);">
+										Can't update?
+										<a class="external-link" href="<?php echo esc_url( HT_CTC_Utils::doc_url( 'https://holithemes.com/shop/download-click-to-chat-pro-compatible-version/' ) ); ?>" target="_blank" rel="noopener">
+											Download PRO 2.21
+											<span class="dashicons dashicons-external" aria-hidden="true"></span>
+										</a>
+									</span>
+								</div>
+							<?php } else { ?>
+								<p>Ask whoever manages plugin updates on this site to update Click to Chat PRO.</p>
+							<?php } ?>
+						</div>
+					</div>
+				</div>
+			</div>
 			<?php
 		}
 

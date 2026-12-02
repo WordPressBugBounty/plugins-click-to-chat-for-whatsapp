@@ -55,12 +55,10 @@ if ( ! class_exists( 'HT_CTC_Settings_Analytics' ) ) {
 		 */
 		private static function card_google_analytics() {
 			$values = array(
-				'field_type'     => 'card',
-				'title'          => __( 'Google Analytics', 'click-to-chat-for-whatsapp' ),
-				'description'    => 'Track WhatsApp clicks with Google Analytics',
-				'data_watch'     => '#connection_type',
-				'data_show_when' => 'single',
-				'fields'         => array(
+				'field_type'  => 'card',
+				'title'       => __( 'Google Analytics', 'click-to-chat-for-whatsapp' ),
+				'description' => 'Track WhatsApp clicks with Google Analytics',
+				'fields'      => array(
 					array(
 						'field_type'   => 'field_checkbox',
 						'id'           => 'g_an',
@@ -126,12 +124,10 @@ if ( ! class_exists( 'HT_CTC_Settings_Analytics' ) ) {
 		 */
 		private static function card_google_tag_manager() {
 			$values = array(
-				'field_type'     => 'card',
-				'title'          => __( 'Google Tag Manager', 'click-to-chat-for-whatsapp' ),
-				'description'    => __( 'Pushes a dataLayer event for GTM triggers.', 'click-to-chat-for-whatsapp' ),
-				'data_watch'     => '#connection_type',
-				'data_show_when' => 'single',
-				'fields'         => array(
+				'field_type'  => 'card',
+				'title'       => __( 'Google Tag Manager', 'click-to-chat-for-whatsapp' ),
+				'description' => __( 'Pushes a dataLayer event for GTM triggers.', 'click-to-chat-for-whatsapp' ),
+				'fields'      => array(
 					array(
 						'field_type'   => 'field_checkbox',
 						'id'           => 'gtm',
@@ -197,12 +193,10 @@ if ( ! class_exists( 'HT_CTC_Settings_Analytics' ) ) {
 		 */
 		private static function card_meta_pixel() {
 			$values = array(
-				'field_type'     => 'card',
-				'title'          => __( 'Meta Pixel', 'click-to-chat-for-whatsapp' ),
-				'description'    => 'Track WhatsApp clicks with Meta Pixel',
-				'data_watch'     => '#connection_type',
-				'data_show_when' => 'single',
-				'fields'         => array(
+				'field_type'  => 'card',
+				'title'       => __( 'Meta Pixel', 'click-to-chat-for-whatsapp' ),
+				'description' => 'Track WhatsApp clicks with Meta Pixel',
+				'fields'      => array(
 					array(
 						'field_type'   => 'field_checkbox',
 						'id'           => 'fb_pixel',

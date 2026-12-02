@@ -104,7 +104,8 @@ if ( ! class_exists( 'HT_CTC_Admin' ) ) {
 		/**
 		 * Init
 		 *
-		 * Todo: add init function to load all the required files
+		 * Files load in includes() because admin_init is too late for admin_menu.
+		 * Maybe we can use an autoloader (PSR-4) or screen-targeted loading instead.
 		 */
 		// public function init() {
 

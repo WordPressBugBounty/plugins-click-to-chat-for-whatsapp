@@ -224,7 +224,20 @@ if ( ! class_exists( 'HT_CTC_Settings_Woo' ) ) {
 		 */
 		private static function card_woo_settings() {
 			// Pro plugin adds greetings fields here via filter (after woo_call_to_action).
-			$pro_single_product_fields = apply_filters( 'ht_ctc_fh_woo_single_product_fields', array() );
+			$pro_single_product_fields = array();
+			if ( ! defined( 'HT_CTC_PRO_VERSION' ) ) {
+				$pro_single_product_fields[] = array(
+					'field_type'  => 'block_pro_feature',
+					'icon'        => 'dashicons dashicons-format-chat',
+					'title'       => 'Greetings Overwrite',
+					'badge'       => __( 'PRO', 'click-to-chat-for-whatsapp' ),
+					'description' => 'Overwrite Greetings Settings for WooCommerce single product pages',
+					'button_text' => 'Learn more',
+					'url'         => HT_CTC_Utils::pro_url( 'teaser', 'woo_greetings', 'https://holithemes.com/plugins/click-to-chat/woocommerce-single-product-pages/' ),
+				);
+			}
+
+			$pro_single_product_fields = apply_filters( 'ht_ctc_fh_woo_single_product_fields', $pro_single_product_fields );
 
 			$shop_fields = array(
 				array(
@@ -318,13 +331,6 @@ if ( ! class_exists( 'HT_CTC_Settings_Woo' ) ) {
 											'label'        => __( 'Call to Action', 'click-to-chat-for-whatsapp' ),
 											'option_group' => 'ht_ctc_woo_options',
 											'placeholder'  => 'Buy {product}',
-										),
-										array(
-											'field_type' => 'block_content',
-											'content'    => '<div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border);">'
-															. '<strong>Greetings Overwrite</strong>'
-															. '<p class="description">Overwrite Greetings Settings for WooCommerce single product pages</p>'
-															. '</div>',
 										),
 									),
 									$pro_single_product_fields

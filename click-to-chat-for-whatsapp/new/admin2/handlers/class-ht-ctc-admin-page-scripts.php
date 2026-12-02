@@ -342,9 +342,7 @@ if ( ! class_exists( 'HT_CTC_Admin_Page_Scripts' ) ) {
 		 * dynamically from the URL passed as paths.intlTelInput, so there is no
 		 * script to register here and no `intlTelInput` global on the page.
 		 *
-		 * The library is the shared vendored copy in new/tools/phone-field/intl-tel-input/ (29.x). The
-		 * 2019 admin keeps its own bundled 24.5.0 under new/admin/admin_assets/ —
-		 * the two admin trees no longer share intl assets.
+		 * The library is the shared vendored copy in new/tools/phone-field/intl-tel-input/ (29.x).
 		 *
 		 * The stylesheet is enqueued (not injected from JS) so the number field
 		 * paints correctly on first render instead of flashing unstyled.

@@ -26,14 +26,8 @@ if ( ! class_exists( 'HT_CTC_Settings_General' ) ) {
 		public static function fields() {
 			$fields = array();
 
-			// Connection Type
-			// $fields[] = self::card_connection_type();
-
 			// WhatsApp Number
 			$fields[] = self::card_whatsapp_number();
-
-			// // Omni Channel Settings
-			// $fields[] = self::card_omni_channel_settings();
 
 			// // Cloud Base
 			// $fields[] = self::card_cloud_base();
@@ -204,262 +198,6 @@ if ( ! class_exists( 'HT_CTC_Settings_General' ) ) {
 		}
 
 		/**
-		 * Connection Type Card
-		 */
-		private static function card_connection_type() {
-			$values = array(
-				'field_type'  => 'card',
-				'title'       => 'Connection Type',
-				'description' => 'Choose how you want to connect with your visitors',
-				'fields'      => array(
-					array(
-						'field_type'   => 'field_select',
-						'id'           => 'connection_type',
-						'option_group' => 'ht_ctc_chat_options',
-						'label'        => 'Select Service',
-						'default'      => 'single',
-						'options'      => array(
-							'single' => 'Single Channel (WhatsApp)',
-							'omni'   => 'Omni Channel (Telegram, Instagram ...)',
-							'cloud'  => 'Cloud Base (clicktochat.pro)',
-						),
-					),
-				),
-			);
-			return $values;
-		}
-
-		/**
-		 * Omni Channel Settings Card
-		 */
-		private static function card_omni_channel_settings() {
-			$values = array(
-				'field_type'     => 'card',
-				'title'          => 'Omni Channel Settings',
-				'description'    => 'Connect through multiple applications. Drag items to arrange order.',
-				'class_pr'       => 'is-sortable omni-channel-card',
-				'data_watch'     => '#connection_type',
-				'data_show_when' => 'omni',
-				'fields'         => array(
-					// WhatsApp
-					array(
-						'field_type' => 'block_group',
-						'class_pr'   => 'omni-channel-item omni-whatsapp',
-						'draggable'  => true,
-						'fields'     => array(
-							array(
-								'field_type'   => 'field_checkbox',
-								'id'           => 'channels][whatsapp][enable',
-								'label'        => '<span class="dashicons dashicons-format-chat"></span> WhatsApp',
-								'option_group' => 'ht_ctc_chat_options',
-							),
-							array(
-								'field_type'     => 'field_text',
-								'id'             => 'channels][whatsapp][value',
-								'label'          => __( 'WhatsApp Number', 'click-to-chat-for-whatsapp' ),
-								'option_group'   => 'ht_ctc_chat_options',
-								'placeholder'    => '+1234567890',
-								'class_field'    => 'intl_number',
-								'data_watch'     => '#channels][whatsapp][enable',
-								'data_show_when' => '1',
-							),
-						),
-					),
-					// Telegram
-					array(
-						'field_type' => 'block_group',
-						'class_pr'   => 'omni-channel-item omni-telegram',
-						'draggable'  => true,
-						'fields'     => array(
-							array(
-								'field_type'   => 'field_checkbox',
-								'id'           => 'channels][telegram][enable',
-								'label'        => '<span class="dashicons dashicons-paperplane"></span> Telegram',
-								'option_group' => 'ht_ctc_chat_options',
-							),
-							array(
-								'field_type'     => 'field_text',
-								'id'             => 'channels][telegram][value',
-								'label'          => 'Telegram Username',
-								'option_group'   => 'ht_ctc_chat_options',
-								'placeholder'    => 'Username',
-								'data_watch'     => '#channels][telegram][enable',
-								'data_show_when' => '1',
-							),
-						),
-					),
-					// Instagram
-					array(
-						'field_type' => 'block_group',
-						'class_pr'   => 'omni-channel-item omni-instagram',
-						'draggable'  => true,
-						'fields'     => array(
-							array(
-								'field_type'   => 'field_checkbox',
-								'id'           => 'channels][instagram][enable',
-								'label'        => '<span class="dashicons dashicons-camera"></span> Instagram',
-								'option_group' => 'ht_ctc_chat_options',
-							),
-							array(
-								'field_type'     => 'field_text',
-								'id'             => 'channels][instagram][value',
-								'label'          => 'Instagram Username',
-								'option_group'   => 'ht_ctc_chat_options',
-								'placeholder'    => 'Username',
-								'data_watch'     => '#channels][instagram][enable',
-								'data_show_when' => '1',
-							),
-						),
-					),
-					// SMS
-					array(
-						'field_type' => 'block_group',
-						'class_pr'   => 'omni-channel-item omni-sms',
-						'draggable'  => true,
-						'fields'     => array(
-							array(
-								'field_type'   => 'field_checkbox',
-								'id'           => 'channels][sms][enable',
-								'label'        => '<span class="dashicons dashicons-email-alt"></span> SMS',
-								'option_group' => 'ht_ctc_chat_options',
-							),
-							array(
-								'field_type'     => 'field_text',
-								'id'             => 'channels][sms][value',
-								'label'          => 'SMS Number',
-								'option_group'   => 'ht_ctc_chat_options',
-								'placeholder'    => '+1234567890',
-								'data_watch'     => '#channels][sms][enable',
-								'data_show_when' => '1',
-							),
-						),
-					),
-					// Call
-					array(
-						'field_type' => 'block_group',
-						'class_pr'   => 'omni-channel-item omni-call',
-						'draggable'  => true,
-						'fields'     => array(
-							array(
-								'field_type'   => 'field_checkbox',
-								'id'           => 'channels][call][enable',
-								'label'        => '<span class="dashicons dashicons-phone"></span> Call',
-								'option_group' => 'ht_ctc_chat_options',
-							),
-							array(
-								'field_type'     => 'field_text',
-								'id'             => 'channels][call][value',
-								'label'          => 'Phone Number',
-								'option_group'   => 'ht_ctc_chat_options',
-								'placeholder'    => '+1234567890',
-								'data_watch'     => '#channels][call][enable',
-								'data_show_when' => '1',
-							),
-						),
-					),
-					// Email
-					array(
-						'field_type' => 'block_group',
-						'class_pr'   => 'omni-channel-item omni-email',
-						'draggable'  => true,
-						'fields'     => array(
-							array(
-								'field_type'   => 'field_checkbox',
-								'id'           => 'channels][email][enable',
-								'label'        => '<span class="dashicons dashicons-email"></span> Email',
-								'option_group' => 'ht_ctc_chat_options',
-							),
-							array(
-								'field_type'     => 'field_text',
-								'id'             => 'channels][email][value',
-								'label'          => 'Email Address',
-								'option_group'   => 'ht_ctc_chat_options',
-								'placeholder'    => 'hello@example.com',
-								'data_watch'     => '#channels][email][enable',
-								'data_show_when' => '1',
-							),
-						),
-					),
-					// Messenger
-					array(
-						'field_type' => 'block_group',
-						'class_pr'   => 'omni-channel-item omni-messenger',
-						'draggable'  => true,
-						'fields'     => array(
-							array(
-								'field_type'   => 'field_checkbox',
-								'id'           => 'channels][messenger][enable',
-								'label'        => '<span class="dashicons dashicons-format-status"></span> Messenger',
-								'option_group' => 'ht_ctc_chat_options',
-							),
-							array(
-								'field_type'     => 'field_text',
-								'id'             => 'channels][messenger][value',
-								'label'          => 'Messenger Username / ID',
-								'option_group'   => 'ht_ctc_chat_options',
-								'placeholder'    => 'Username / ID',
-								'data_watch'     => '#channels][messenger][enable',
-								'data_show_when' => '1',
-							),
-						),
-					),
-					// Viber
-					array(
-						'field_type' => 'block_group',
-						'class_pr'   => 'omni-channel-item omni-viber',
-						'draggable'  => true,
-						'fields'     => array(
-							array(
-								'field_type'   => 'field_checkbox',
-								'id'           => 'channels][viber][enable',
-								'label'        => '<span class="dashicons dashicons-phone"></span> Viber',
-								'option_group' => 'ht_ctc_chat_options',
-							),
-							array(
-								'field_type'     => 'field_text',
-								'id'             => 'channels][viber][value',
-								'label'          => 'Viber Number',
-								'option_group'   => 'ht_ctc_chat_options',
-								'placeholder'    => '+1234567890',
-								'data_watch'     => '#channels][viber][enable',
-								'data_show_when' => '1',
-							),
-						),
-					),
-					// Custom
-					array(
-						'field_type' => 'block_group',
-						'class_pr'   => 'omni-channel-item omni-custom',
-						'draggable'  => true,
-						'fields'     => array(
-							array(
-								'field_type'   => 'field_checkbox',
-								'id'           => 'channels][custom][enable',
-								'label'        => '<span class="dashicons dashicons-admin-links"></span> Custom Link',
-								'option_group' => 'ht_ctc_chat_options',
-							),
-							array(
-								'field_type'     => 'field_text',
-								'id'             => 'channels][custom][value',
-								'label'          => 'Link / URL',
-								'option_group'   => 'ht_ctc_chat_options',
-								'placeholder'    => 'https://example.com/contact',
-								'data_watch'     => '#channels][custom][enable',
-								'data_show_when' => '1',
-							),
-						),
-					),
-					array(
-						'field_type' => 'block_infobox_alert',
-						'type'       => 'info',
-						'content'    => 'More channels and advanced customization are available in the Pro version.',
-					),
-				),
-			);
-			return $values;
-		}
-
-		/**
 		 * Cloud Base Card
 		 */
 		private static function card_cloud_base() {
@@ -577,13 +315,11 @@ if ( ! class_exists( 'HT_CTC_Settings_General' ) ) {
 			// }
 
 			$values = array(
-				'field_type'     => 'card',
-				'title'          => __( 'WhatsApp Number', 'click-to-chat-for-whatsapp' ),
-				'description'    => 'Enter the WhatsApp number that will receive messages from your visitors',
-				'class_pr'       => '',
-				'data_watch'     => '#connection_type',
-				'data_show_when' => 'single',
-				'fields'         => $number_fields,
+				'field_type'  => 'card',
+				'title'       => __( 'WhatsApp Number', 'click-to-chat-for-whatsapp' ),
+				'description' => 'Enter the WhatsApp number that will receive messages from your visitors',
+				'class_pr'    => '',
+				'fields'      => $number_fields,
 			);
 
 			$values = apply_filters( 'ht_ctc_fh_settings_fields_general_whatsapp_number', $values );
@@ -596,12 +332,10 @@ if ( ! class_exists( 'HT_CTC_Settings_General' ) ) {
 		 */
 		private static function card_prefilled_message() {
 			$values = array(
-				'field_type'     => 'card',
-				'title'          => __( 'Pre-filled Message', 'click-to-chat-for-whatsapp' ),
-				'description'    => 'Set a pre-filled message that automatically appears in the WhatsApp chat window when a visitor clicks the chat widget.',
-				'data_watch'     => '#connection_type',
-				'data_show_when' => 'single',
-				'fields'         => array(
+				'field_type'  => 'card',
+				'title'       => __( 'Pre-filled Message', 'click-to-chat-for-whatsapp' ),
+				'description' => 'Set a pre-filled message that automatically appears in the WhatsApp chat window when a visitor clicks the chat widget.',
+				'fields'      => array(
 					array(
 						'field_type'   => 'field_textarea',
 						'id'           => 'pre_filled',
@@ -634,13 +368,11 @@ if ( ! class_exists( 'HT_CTC_Settings_General' ) ) {
 		 */
 		private static function card_call_to_action() {
 			$values = array(
-				'field_type'     => 'card',
-				'title'          => __( 'Call to Action', 'click-to-chat-for-whatsapp' ),
-				'description'    => __( 'Text that appears along with WhatsApp icon/button', 'click-to-chat-for-whatsapp' ),
+				'field_type'  => 'card',
+				'title'       => __( 'Call to Action', 'click-to-chat-for-whatsapp' ),
+				'description' => __( 'Text that appears along with WhatsApp icon/button', 'click-to-chat-for-whatsapp' ),
 				// 'description'    => 'The main text displayed next to the WhatsApp icon or button',
-				'data_watch'     => '#connection_type',
-				'data_show_when' => 'single',
-				'fields'         => array(
+				'fields'      => array(
 					array(
 						'field_type'   => 'field_text',
 						'id'           => 'call_to_action',
@@ -691,12 +423,10 @@ if ( ! class_exists( 'HT_CTC_Settings_General' ) ) {
 			);
 
 			$values = array(
-				'field_type'     => 'card',
-				'title'          => 'Widget Style & Position',
-				'description'    => 'Choose how your chat widget looks and where it appears',
-				'data_watch'     => '#connection_type',
-				'data_show_when' => 'single',
-				'fields'         => array(
+				'field_type'  => 'card',
+				'title'       => 'Widget Style & Position',
+				'description' => 'Choose how your chat widget looks and where it appears',
+				'fields'      => array(
 					array(
 						'field_type' => 'tabs',
 						'class_pr'   => '',
@@ -945,12 +675,10 @@ if ( ! class_exists( 'HT_CTC_Settings_General' ) ) {
 				// 'field_type'     => 'block_accordion',
 				// 'id'             => 'url_structure',
 
-				'field_type'     => 'card',
-				'title'          => __( 'URL Structure', 'click-to-chat-for-whatsapp' ),
-				'description'    => 'Configure how WhatsApp links are opened on different devices',
-				'data_watch'     => '#connection_type',
-				'data_show_when' => 'single',
-				'fields'         => array(
+				'field_type'  => 'card',
+				'title'       => __( 'URL Structure', 'click-to-chat-for-whatsapp' ),
+				'description' => 'Configure how WhatsApp links are opened on different devices',
+				'fields'      => array(
 					array(
 						'field_type' => 'block_external_link',
 						'url'        => HT_CTC_Utils::doc_url( 'https://holithemes.com/plugins/click-to-chat/url-structure/' ),

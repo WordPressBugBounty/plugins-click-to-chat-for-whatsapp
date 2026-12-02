@@ -550,12 +550,10 @@ if ( ! class_exists( 'HT_CTC_Settings_Share' ) ) {
 		 */
 		private static function card_share_devices() {
 			$values = array(
-				'field_type'     => 'card',
-				'title'          => 'Devices',
-				'description'    => 'Control display on different devices',
-				'data_watch'     => '#connection_type',
-				'data_show_when' => 'single',
-				'fields'         => array(
+				'field_type'  => 'card',
+				'title'       => 'Devices',
+				'description' => 'Control display on different devices',
+				'fields'      => array(
 					self::device_display_field( 'Desktop Display', 'display_desktop' ),
 					self::device_display_field( 'Mobile Display', 'display_mobile' ),
 				),
@@ -655,12 +653,10 @@ if ( ! class_exists( 'HT_CTC_Settings_Share' ) ) {
 			$pages_fields = array_merge( $pages_fields, $list_fields );
 
 			$values = array(
-				'field_type'     => 'card',
-				'title'          => 'Pages',
-				'description'    => 'Control display on specific pages',
-				'data_watch'     => '#connection_type',
-				'data_show_when' => 'single',
-				'fields'         => $pages_fields,
+				'field_type'  => 'card',
+				'title'       => 'Pages',
+				'description' => 'Control display on specific pages',
+				'fields'      => $pages_fields,
 			);
 			return $values;
 		}

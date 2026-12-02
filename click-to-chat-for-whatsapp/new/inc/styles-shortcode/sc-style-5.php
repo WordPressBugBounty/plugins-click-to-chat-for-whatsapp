@@ -26,13 +26,13 @@ $s5_content_width    = esc_attr( $s5_options['s5_content_width'] );
 
 // shortcode attributes
 $s5_img_position_sc = esc_attr( $a['s5_img_position'] );
-$s5_img_url_sc      = esc_attr( $a['s5_img_url'] );
+$s5_img_url_sc      = esc_url( $a['s5_img_url'] );
 $s5_line_2_sc       = esc_attr( $a['s5_line_2'] );
 
 // shortcodes image position default to left, can change position using attributes
-$s5_img_position = ( '' !== $s5_img_position_sc ) ? $s5_img_position_sc : 'left';
+$s5_img_position = ( 'right' === $s5_img_position_sc ) ? 'right' : 'left';
 $s5_line_2       = ( '' !== $s5_line_2_sc ) ? $s5_line_2_sc : esc_attr( $s5_options['s5_line_2'] );
-$s5_img          = ( '' !== $s5_img_url_sc ) ? $s5_img_url_sc : esc_attr( $s5_options['s5_img'] );
+$s5_img          = ( '' !== $s5_img_url_sc ) ? $s5_img_url_sc : esc_url( $s5_options['s5_img'] );
 
 // default image - if user not added any image from customize/shortcode
 if ( '' === $s5_img ) {

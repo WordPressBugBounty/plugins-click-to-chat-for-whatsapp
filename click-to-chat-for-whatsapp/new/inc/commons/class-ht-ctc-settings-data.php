@@ -30,7 +30,7 @@ if ( ! class_exists( 'HT_CTC_Settings_Data' ) ) {
 		 * Allowed settings groups.
 		 *
 		 * @usedby HT_CTC_Settings_Handler by $allowed_groups to validate settings groups while saving.
-		 * @usedby HT_CTC_Admin_Scripts by $initial_settings to get settings data and pass it to ht_ctc_admin_var.initialSettings
+		 * @usedby HT_CTC_Admin_Page_Scripts by $initial_settings to get settings data and pass it to ht_ctc_admin_var.initialSettings
 		 * @return array
 		 */
 		public static function get_settings_groups() {
